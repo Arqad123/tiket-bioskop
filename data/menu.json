@@ -1,0 +1,42 @@
+[
+  {
+    "kode": "S1",
+    "nama": "Reguler 2D (Senin\u2013Kamis)",
+    "harga": 35000
+  },
+  {
+    "kode": "S2",
+    "nama": "Reguler 2D (Jumat\u2013Minggu)",
+    "harga": 45000
+  },
+  {
+    "kode": "S3",
+    "nama": "3D",
+    "harga": 55000
+  },
+  {
+    "kode": "S4",
+    "nama": "Premiere",
+    "harga": 90000
+  },
+  {
+    "kode": "F1",
+    "nama": "Popcorn Asin L",
+    "harga": 40000
+  },
+  {
+    "kode": "F2",
+    "nama": "Popcorn Karamel L",
+    "harga": 45000
+  },
+  {
+    "kode": "F3",
+    "nama": "Air Mineral",
+    "harga": 12000
+  },
+  {
+    "kode": "F4",
+    "nama": "Hotdog",
+    "harga": 30000
+  }
+]
