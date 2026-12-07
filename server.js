@@ -5,6 +5,7 @@ const menu = require('./data/menu.json');
 const { simpan, daftar, ambil, BUCKET } = require('./lib/storage');
 
 const app = express();
+require('./lib/auth')(app, { brand: 'Bioskop Layar Mas', warna: '#b42318', slogan: '4 studio, kursi empuk, popcorn hangat.', loginBg: '', aksi: {'/simpan':'Menyimpan transaksi'} });
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(__dirname + '/public'));
 const PORT = process.env.APP_PORT || 3001;
@@ -18,7 +19,7 @@ function halaman(isi, aktif, pesan = '') {
   <title>Bioskop Layar Mas</title><link rel="stylesheet" href="/style.css"></head><body>
   <div class="bar"><div><b>Bioskop Layar Mas</b> &middot; Loket tiket <code>${esc(REPLIKA)}</code></div>
   <nav><a href="/" class="${aktif === 'baru' ? 'on' : ''}">Loket</a><a href="/riwayat" class="${aktif === 'riwayat' ? 'on' : ''}">Riwayat</a></nav></div>
-  ${pesan}${isi}</body></html>`;
+  ${aktif === 'baru' ? `<section class="hero"><div class="hin"><div><h2>Sedang Tayang Minggu Ini</h2><p>4 studio, kursi empuk, popcorn hangat.</p><div class="chips"><span>Studio 1&ndash;4</span><span>Jam tayang 12.00&ndash;23.00</span><span>Promo Senin: Rp 35.000</span></div></div><svg viewBox="0 0 150 150"><path d="M15 45h120v20a12 12 0 0 0 0 24v20H15V89a12 12 0 0 0 0-24z"/><path d="M95 45v64" stroke="rgba(0,0,0,.3)" stroke-width="4" stroke-dasharray="6 5"/></svg></div></section>` : ''}${pesan}${isi}</body></html>`;
 }
 
 app.get('/', (req, res) => {

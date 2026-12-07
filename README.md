@@ -3,6 +3,10 @@
 Aplikasi loket tiket bioskop. Setiap pembelian disimpan sebagai **nota JSON** di Cloud Object Storage S3 (RustFS), sehingga semua replika membaca data yang sama.
 Bilah atas menampilkan nama replika (hostname container) yang melayani permintaan.
 
+## Login
+Akun awal: **admin / admin123** (bisa membuka Panel Admin) dan **user / user123**.
+Data pengguna dan log aktivitas disimpan di `DATA_DIR/db.json`. Panel Admin menampilkan aktivitas secara langsung (real-time).
+
 ## Kebutuhan
 - Node.js 20 atau lebih baru
 - Object Storage S3 (RustFS) dengan bucket **tiket-nota**
